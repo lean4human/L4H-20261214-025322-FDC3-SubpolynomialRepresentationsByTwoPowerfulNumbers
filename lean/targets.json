@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e45d532564459b3fb865797fb954bed8462868fff39bb54c28a165cfd1494f49",
-      "source": {
-        "revision": "fb573f27f0a6a8d4ab182c14f81d935b5750f60f",
-        "path": "README.md",
-        "sha256": "e0818ac4ebc715d936df46d639e2263726c1bf040456e6ab6ad9099956993733",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 34, third body paragraph, final question, on the number of representations as a sum of two powerful numbers.",
-        "prior_credit": "Paul Erdős posed the question in the cited paper. The Formal Conjectures authors supplied the fixed Lean formulation of its subpolynomial upper bound."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $n$, let $R(n)$ be the number of ordered pairs $(a,b)$ of powerful numbers with $a+b=n$. Is it true that for every $\\varepsilon>0$,\n$$\n\\lim_{n\\to\\infty}\\frac{R(n)}{n^\\varepsilon}=0?\n$$",
@@ -35,7 +23,43 @@
           "title": "两个强幂数之和的表示数增长（Erdős 第 943 题）",
           "value": "把每个整数的加法表示数增长写成可检验的命题，可以验证对任意正指数成立的界，也可以用一列整数检验其否定。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "0 被强幂数定义的正性排除，1 因无素因数而入集。n 为 0 或 1 时没有正加数对。极限可把阈值提高到至少 1，因而 Lean 允许 n = 0 的索引范围与原题的正整数极限等价。",
+        "correspondence": {
+          "conclusion": "对每个 ε > 0，双语题面要求 R(n)/n^ε 沿正整数趋于零。Lean 要求每个 δ > 0 对应一个阈值，该阈值之后 R(n) ≤ δ n^ε。经典否定固定 ε 与 δ，在每个阈值后给出严格反向不等式。",
+          "correspondence": "在 n ≥ 1 时，分母 n^ε 严格为正，且 R(n) 非负。对 Lean 的不等式除以分母得到商 ≤ δ，取 δ 为任意严格容差的一半即得趋零。反过来，趋零给出商 < δ 的尾界，乘回分母即可。",
+          "definitions": "第 31 页定义的二次强幂数是在素因数分解中每个出现的素因数指数至少为二的正整数。Lean 用正性和素数平方整除表达同一集合。递增数列无重复，因此下标解与有序加数对一一对应。",
+          "hypotheses": "两个加数各自为正自然数并各自满足强幂条件，其和固定为 n。相同加数允许出现，互素性没有进入这项提问。外层指数与误差容限均独立遍历正实数，阈值可以取决于二者。",
+          "reviewer": "site-review-3JF6iAmwJng812YHzkRgXH--mEHivggkybFCiSYexXc",
+          "scope": "本站目标覆盖原问对完整表示数的逐点次多项式界。原文同段的三项和阈值与最大例外、相邻段落的可表整数密度与强幂数间距是独立问题。外部的部分幂界与互素模型只在各自范围内使用。",
+          "source_statement": "Paul Erdős 1976 年印本第 34 页正文第三段末问，亦即 PDF 第 10 页，在 G_p(2) 及三项和的最大例外之后另问 n = u_i^(2) + u_j^(2) 的解数是否为 o(n^ε)。印本第 31 页定义递增的 r 次强幂数列 u_i^(r)。https://users.renyi.hu/~p_erdos/1976-39.pdf#page=10"
+        },
+        "dependencies": "冻结文件只导入 Mathlib。目标用自然数素性、整除、积类型的子类型、Nat.card、数值强制转换和实幂表达闭命题。Formal Conjectures 的声明提供数学对照。Lean4Human 的准入及证明状态由对应提交的题仓正式回执给出。",
+        "domains": "m、p、a、b、n、N 在 Lean 中均是自然数。a、b 通过 powerful 取正值，ε 与 δ 是正实数。将自然数计数与基底显式转为实数后作比较和实数幂运算。",
+        "evidence": {
+          "audit_sha256": "ccef81010a3e6e123395db81aac35ed87eb268ac6cf5d30a7f8f7510250a4b9f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "07e7bb5e22edfdfddad63b2ddbeb10380dd6e9d05ab0a266d65daa96f2c7c194"
+        },
+        "nonvacuity": "每个表示对都位于有限方框 [0,n] × [0,n]，所以 Nat.card 得到实际有限计数。对任意正整数 k，平方 k² 为强幂数，因此对任意大 n = 2k² 至少有一个允许的对。",
+        "preparer": "site-publication-fb573f27f0a6a8d4ab182c14f81d935b5750f60f",
+        "reviewer": "site-review-3JF6iAmwJng812YHzkRgXH--mEHivggkybFCiSYexXc",
+        "source_sha256": "e0818ac4ebc715d936df46d639e2263726c1bf040456e6ab6ad9099956993733",
+        "target_digest": "e45d532564459b3fb865797fb954bed8462868fff39bb54c28a165cfd1494f49"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 34, third body paragraph, final question, on the number of representations as a sum of two powerful numbers.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the question in the cited paper. The Formal Conjectures authors supplied the fixed Lean formulation of its subpolynomial upper bound.",
+        "revision": "fb573f27f0a6a8d4ab182c14f81d935b5750f60f",
+        "sha256": "e0818ac4ebc715d936df46d639e2263726c1bf040456e6ab6ad9099956993733"
+      },
+      "state": "ready",
+      "target_digest": "e45d532564459b3fb865797fb954bed8462868fff39bb54c28a165cfd1494f49"
     }
   }
 }

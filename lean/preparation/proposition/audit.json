@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "若 m = 1，则没有素数整除它，全称条件成立。若 m = 0，则正性合取失败。若 m 本身是素数，则它的平方不能整除它。",
+      "clause": "powerful",
+      "conclusion": "对任意正整数 m，Lean 的合取成立恰当且仅当 m 为二次强幂数，因而对子类型中的两个坐标都使用同一判据。",
+      "definitions": "印本把 r 次强幂数定义为每个出现的素因数指数至少为 r。取 r = 2，任何素数 p 整除 m 即要求 p² 整除 m，恰是该定义。",
+      "dependencies": "用 Mathlib 的 Nat.Prime、自然数幂与整除表达印本第 31 页的素因子指数定义。平方整除与指数至少为二由素因数分解对应。",
+      "hypotheses": "0 < m 保留原定义的正整数域。Nat.Prime p 和 p ∣ m 分别给出素性及该素数出现的条件，二者都在每个 p 上独立检查。",
+      "nonvacuity": "4 是合格实例，因为唯一素因数 2 的平方整除 4。2 违反平方整除，因此这个谓词能区分正整数中的成员与非成员。",
+      "quantifiers": "定义对任意自然数 m 判定是否为强幂数。对该 m 的每个自然数 p，只有同时满足素性和整除 m 时才要求平方整除。",
+      "scope_and_credit": "Erdős 原问使用自己的递增强幂数列记号，并将一般定义取在 r = 2。双语稿展开了这一记号并说明 1 的归属。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时计数为零。n = 5 时允许 (1,4) 与 (4,1)，它们作为不同的有序对各增加一次计数。",
+      "clause": "representations",
+      "conclusion": "对固定 n 计算的 Nat.card 等于中英文 R(n)。交换不等的两个加数得到另一有序表示，对角线上的表示只计一次。",
+      "definitions": "递增列的下标 i、j 分别确定两个强幂数。取二元组的子类型基数就是计数所有使这两个数之和等于 n 的下标解。",
+      "dependencies": "Mathlib 的 Nat.card 用在有序自然数积类型的有限子类型上。上游固定版本 Convolution.lean 的 sumRep_def 将自卷积写成筛选自然数反对角线后取基数。",
+      "hypotheses": "子类型要求 ab.1 + ab.2 = n，而且两个坐标都满足 powerful。条件中没有加数大小顺序、相异性或互素性限制。",
+      "nonvacuity": "非负性和和式条件把两个坐标分别限制在 0 至 n。子类型因而是有限的，Nat.card 在这里计算实际数目。",
+      "quantifiers": "对每个给定的 n，从全部有序自然数对中筛选。坐标顺序保留，强幂条件各自应用。原文的下标 i 与 j 都能独立取值。",
+      "scope_and_credit": "Erdős 第 34 页计数 i、j 的解，Bloom 的第 943 题用加法自卷积表达。若用无序计数，同一表示数至多差一个因子二，整个小 o 问题仍等价。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n = 2 时，(1,1) 是唯一的允许表示。n 是奇数时不会出现等坐标，但此时仍按同一公式计数其他对。",
+      "clause": "equal-summands",
+      "conclusion": "该子类型把 (m,m) 在 n = 2m 时计一次，吻合双语稿允许相同加数，也吻合原文无相异性要求。",
+      "definitions": "条件 ab.1 + ab.2 = n 与两个 powerful 谓词完全确定计数范围。等坐标在 n = 2m 且 m 强幂时产生一个表示。",
+      "dependencies": "证明对角线对应只需产品坐标、自然数加法与 powerful 定义。有限基数保留有序对身份，同一个对只算一次。",
+      "hypotheses": "题面所说能相同在 Lean 中由相同的两个谓词直接实现。n 仍须是该对坐标之和，坐标正性也仍然适用。",
+      "nonvacuity": "任意正整数 k 的平方都是强幂数，(k²,k²) 给出和为 2k² 的确切例子，对应任意大的对角线项。",
+      "quantifiers": "对角线上的有序对与其他有序对一样进入全体候选，两个下标相等时也按同一和式及强幂条件判断。",
+      "scope_and_credit": "印本问题用 u_i^(2) + u_j^(2) 记两项和，末问没有 i 与 j 不同的附加要求。中文这句话忠实保留了原文允许的情形。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可以选任意接近零的正 ε。若参考写法只给 R(n) ≤ n^η 对每个正 η 最终成立，用 η = ε/2 可吸收任意正误差容限。",
+      "clause": "positive-exponents",
+      "conclusion": "每个正 ε 都须得到自身的趋零结论。只对一个正指数给出界，或只给出固定正指数以上的结果，无法推出该量词。",
+      "definitions": "ε 是归一化实数幂的指数。表示数是自然数计数，转为实数再除以 n 的 ε 次幂来读原文小 o。",
+      "dependencies": "冻结目标使用实数的严格正性和变指数实幂。Bloom 在第 943 题讨论中把自卷积记法解释为每个正指数最终给出上界。https://www.erdosproblems.com/forum/discuss/943",
+      "hypotheses": "英文 for every 与中文版的「对每个」都指正实数 ε。正性出现在蕴含的前件，故零和负指数不要求任何渐近结论。",
+      "nonvacuity": "例如 ε = 1/10 是必须处理的具体选择，任意更小的正指数也是如此。相应尾阈值之后每个自然数都在范围内。",
+      "quantifiers": "Lean 的最外层遍历所有实数 ε，并以 0 < ε 为前提。随后各取任意正 δ，再选择依赖 ε 和 δ 的自然数阈值。",
+      "scope_and_credit": "Paul Erdős 的小 o 问法按对任意正 ε 读取，符合 Bloom 第 943 题对记号的解释。Chojecki 的固定正指数损失仅给部分覆盖。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限多个索引对极限没有影响。R(n) = 0 时符号比较直接成立。有限多个超界值还不能形成在每个阈值后都超界的否证。",
+      "clause": "limit",
+      "conclusion": "除以正的 n^ε 得到商 ≤ δ，对任意严格容差使用其一半即推出趋零。从趋零给出的商 < δ 可乘回正分母得到 Lean 的弱不等式。",
+      "definitions": "R(n) 是有限的有序表示计数，强制转换为实数。对正整数 n，实数幂 n^ε 正，故以它为分母所得商定义且非负。",
+      "dependencies": "等价推导只用实数幂在正基底上的正性、商的非负性、极限的正容差定义和自然数尾部。固定目标通过 Mathlib 提供所用对象。",
+      "hypotheses": "阈值可依赖两个正实数参数，不能等看过 n 后再选择。以 max(N,1) 替换 N 可保证比较所涉及的基底严格为正。",
+      "nonvacuity": "每个 N 之后均有任意大的自然数，不能靠挑一个空尾部满足条件。平方数的对角线表示还确保 R(n) 在某些任意大的 n 上为正。",
+      "quantifiers": "给定正 ε 后，任意正实数 δ 都须有一个自然数 N，使每个满足 N ≤ n 的自然数 n 遵守界。否定固定 ε 和 δ，对所有 N 给出一个 n ≥ N 严格超界。",
+      "scope_and_credit": "证明 wishpool_target_prop 给出原问的肯定答案，证明其否定给出否定答案。题仓须以同一固定目标的正式证明回执确认方向。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "07e7bb5e22edfdfddad63b2ddbeb10380dd6e9d05ab0a266d65daa96f2c7c194",
+  "repository": "lean4human/L4H-20261214-025322-FDC3-SubpolynomialRepresentationsByTwoPowerfulNumbers",
+  "reviewer_operation": "site-review-3JF6iAmwJng812YHzkRgXH--mEHivggkybFCiSYexXc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对印本扫描 PDF 第 10 页即印本第 34 页及第 31 页的定义，扫描 SHA-256 为 2c098f2c3e5079ef09a44f693c7db43a29428bb1c8bf7df7ab57b020306a9ad0。第三段末问转录为 “Is it true that the number of solutions of n = u_i^(2) + u_j^(2) is o(n^ε)?”。式末可见一处上标状印记，索引将原问读为对每个正指数的次多项式上界。即使把印记读作整个小 o 项的平方，因表示数非负，平方对应小 o 的指数加倍，对全体正指数的结论等价。段首的 G_p(2) 与三项和最大例外是前面两个独立的问题。同版文末 Schinzel 和 Ivić 的补记讨论三项和及 G_p(r) 下界，没有给出本题的逐点渐近界。https://users.renyi.hu/~p_erdos/1976-39.pdf#page=10\n\n固定的 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 Erdős 943 文件第 36 至 38 行声明 Erdos943.erdos_943，标签为 research open、question、AMS 11，文件版权头和同版许可证为 Apache 2.0，证明体为 sorry。声明要求存在 o(n) → 0，最终有 sumRep Powerful n ≤ n^o(n)。由该种上界可在最终 o(n) ≤ ε/2 时用 n^(-ε/2) 吸收任意正容限。反过来，n ≥ 2 时令 o(n) = log(max(1,R(n)))/log(n)，由每个正指数的最终界可得 o(n) → 0 和同样的不等式。R(n) 可为零，故自卷积记号应读为上界。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/943.lean#L35-L38\n\nChojecki 的 2026 年 3 月 18 日文稿定理 1.2 与第 3 节给同一个全量有序计数 R(n) 的上界 O_η(n^(2/5+η))，该上界可覆盖原问中 ε > 2/5 这一段的趋零要求，仍留有更小的正指数。第 4 节起的互素子计数与后续充分条件只涉及附加模型。相邻的全局计数与其他加数个数也不能替代逐 n 的原问。索引将第 943 题列为原论文提问，公开条目的证明说明和证明主张均为零。核读到的材料不支持书面解答或既有完整解答角色。https://www.ulam.ai/research/erdos943.pdf#page=2 https://www.erdosproblems.com/943\n\n第 3 修订的管理回读与冻结稿、目标及永久题号匹配。印本引文以 Paul Erdős 为提出者并将 1976 记为 sourceYear，定位至印本第 34 页和 PDF 第 10 页。Bloom 索引说明编号与自卷积，固定 Lean 引文指向实际待证声明。三条均按其内容作为出处或背景，未登记 written-proof 或 prior-solution。研究论文、开放问题、数论与加法数论标签及 open-question 登记符合原版提问和实际目标。两种语言的标题、来源、题面和假设与冻结稿一致。\n\n用指定的 KaTeX 0.19.1 对管理回读及同字节的冻结题面做严格渲染。英文和中文各通过 11 处公式，逐项核对有序对、加法等式、正指数、极限下标、分式、幂以及平方整除符号。独立复核采用原始核读登记指向的印本和固定 Lean，因事先给出的 workers/1108-028 路径缺件，另以已保存的编号回执核对题号。此结论仅为冻结目标的内容准入审查。题仓正式准入以及证明或否证验收仍分别取自对应固定提交的必需 CI 与同运行产物。",
+  "source_digest": "e0818ac4ebc715d936df46d639e2263726c1bf040456e6ab6ad9099956993733",
+  "target_id": "proposition"
+}
