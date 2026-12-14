@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-025322-FDC3-SubpolynomialRepresentationsByTwoPowerfulNumbers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e45d532564459b3fb865797fb954bed8462868fff39bb54c28a165cfd1494f49",
+      "source": {
+        "revision": "864731f9600e1481ddd6df929bcb3ff0cb353cec",
+        "path": "README.md",
+        "sha256": "428eeace2a8025908566deadee13bd68ea6e3170168e7d80bf7f98cdd88ac2a9",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 34, third body paragraph, final question, on the number of representations as a sum of two powerful numbers.",
+        "prior_credit": "Paul Erdős posed the question in the cited paper. The Formal Conjectures authors supplied the fixed Lean formulation of its subpolynomial upper bound."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $R(n)$ be the number of ordered pairs $(a,b)$ of powerful numbers with $a+b=n$. Is it true that for every $\\varepsilon>0$,\n$$\n\\lim_{n\\to\\infty}\\frac{R(n)}{n^\\varepsilon}=0?\n$$",
+          "title": "Growth of the Number of Representations as a Sum of Two Powerful Numbers (Erdős Problem 943)",
+          "value": "A formal target for the pointwise growth of the number of additive representations makes it possible to verify a bound valid for every positive exponent or to disprove it with a sequence of integers."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $R(n)$ 为满足 $a+b=n$ 的有序强幂数对 $(a,b)$ 的个数。是否对每个 $\\varepsilon>0$ 都有\n$$\n\\lim_{n\\to\\infty}\\frac{R(n)}{n^\\varepsilon}=0?\n$$",
+          "title": "两个强幂数之和的表示数增长（Erdős 第 943 题）",
+          "value": "把每个整数的加法表示数增长写成可检验的命题，可以验证对任意正指数成立的界，也可以用一列整数检验其否定。"
+        }
+      }
+    }
+  }
 }
