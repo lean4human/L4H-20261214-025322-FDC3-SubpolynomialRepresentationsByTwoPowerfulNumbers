@@ -1,3 +1,22 @@
+# Growth of the Number of Representations as a Sum of Two Powerful Numbers (Erdős Problem 943)
+
+## Original statement
+
+For each positive integer $n$, let $R(n)$ be the number of ordered pairs $(a,b)$ of powerful numbers with $a+b=n$. Is it true that for every $\varepsilon>0$,
+$$
+\lim_{n\to\infty}\frac{R(n)}{n^\varepsilon}=0?
+$$
+
+## Source or original work
+
+Paul Erdős, Problems and results on number theoretic properties of consecutive integers and related questions (1976), printed page 34, the last question in the paragraph on sums of three powerful numbers.
+
+## Definitions and assumptions
+
+A powerful number is a positive integer $m$ such that $p^2\mid m$ whenever a prime $p$ divides $m$. In particular, $1$ is powerful. The two summands may coincide.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
