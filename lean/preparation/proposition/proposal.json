@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A powerful number is a positive integer $m$ such that $p^2\\mid m$ whenever a prime $p$ divides $m$. In particular, $1$ is powerful.",
+      "id": "powerful",
+      "lean_fragment": "let powerful : ℕ → Prop :=\n  fun m => 0 < m ∧ ∀ p : ℕ, Nat.Prime p → p ∣ m → p ^ 2 ∣ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $n$，令 $R(n)$ 为满足 $a+b=n$ 的有序强幂数对 $(a,b)$ 的个数。",
+      "id": "representations",
+      "lean_fragment": "let representations : ℕ → ℕ := fun n =>\n  Nat.card {ab : ℕ × ℕ // ab.1 + ab.2 = n ∧ powerful ab.1 ∧ powerful ab.2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "两个加数可以相同。",
+      "id": "equal-summands",
+      "lean_fragment": "Nat.card {ab : ℕ × ℕ // ab.1 + ab.2 = n ∧ powerful ab.1 ∧ powerful ab.2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every $\\varepsilon>0$,",
+      "id": "positive-exponents",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{n\\to\\infty}\\frac{R(n)}{n^\\varepsilon}=0?\n$$",
+      "id": "limit",
+      "lean_fragment": "∀ δ : ℝ, 0 < δ →\n  ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    (representations n : ℝ) ≤ δ * (n : ℝ) ^ ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fb573f27f0a6a8d4ab182c14f81d935b5750f60f",
+  "reading": {
+    "en": {
+      "contribution": "This formulation defines ordered representations by a finite count and makes the positive exponent, error tolerance and cutoff explicit. A proof settles the question affirmatively. A disproof establishes a fixed positive exponent and tolerance with violations at arbitrarily large integers.",
+      "credit": "Paul Erdős posed the question on page 34 of his 1976 paper. Bloom’s index lists it as Problem 943. The Formal Conjectures authors recorded an equivalent asymptotic upper bound as an open Lean statement.",
+      "motivation": "Counting the representations of each integer measures how large the peaks in the additive convolution of the powerful numbers can be.",
+      "statement": "For each positive integer $n$, let $R(n)$ be the number of ordered pairs $(a,b)$ of powerful numbers with $a+b=n$. Is it true that for every $\\varepsilon>0$,\n$$\n\\lim_{n\\to\\infty}\\frac{R(n)}{n^\\varepsilon}=0?\n$$",
+      "title": "Growth of the Number of Representations as a Sum of Two Powerful Numbers (Erdős Problem 943)"
+    },
+    "zh": {
+      "contribution": "冻结目标按有序对计数，把正指数、误差容限和阈值写入量词。证明给出原问的肯定答案。否证给出一组固定的正指数和误差容限，使任意远处仍能找到超界的整数。",
+      "credit": "Paul Erdős 在 1976 年论文第 34 页提出此问。Bloom 的索引将它编为第 943 题。Formal Conjectures 作者组把等价的渐近上界写成了待证的 Lean 声明。",
+      "motivation": "逐个整数统计有序表示，可以考察两个强幂数相加时，表示数在个别整数处能增长多快。",
+      "statement": "对每个正整数 $n$，令 $R(n)$ 为满足 $a+b=n$ 的有序强幂数对 $(a,b)$ 的个数。是否对每个 $\\varepsilon>0$ 都有\n$$\n\\lim_{n\\to\\infty}\\frac{R(n)}{n^\\varepsilon}=0?\n$$",
+      "title": "两个强幂数之和的表示数增长（Erdős 第 943 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-025322-FDC3-SubpolynomialRepresentationsByTwoPowerfulNumbers",
+  "review_scope": {
+    "boundary_cases": "0 被强幂数定义的正性排除，1 因无素因数而入集。n 为 0 或 1 时没有正加数对。极限可把阈值提高到至少 1，因而 Lean 允许 n = 0 的索引范围与原题的正整数极限等价。",
+    "correspondence": {
+      "conclusion": "对每个 ε > 0，双语题面要求 R(n)/n^ε 沿正整数趋于零。Lean 要求每个 δ > 0 对应一个阈值，该阈值之后 R(n) ≤ δ n^ε。经典否定固定 ε 与 δ，在每个阈值后给出严格反向不等式。",
+      "correspondence": "在 n ≥ 1 时，分母 n^ε 严格为正，且 R(n) 非负。对 Lean 的不等式除以分母得到商 ≤ δ，取 δ 为任意严格容差的一半即得趋零。反过来，趋零给出商 < δ 的尾界，乘回分母即可。",
+      "definitions": "第 31 页定义的二次强幂数是在素因数分解中每个出现的素因数指数至少为二的正整数。Lean 用正性和素数平方整除表达同一集合。递增数列无重复，因此下标解与有序加数对一一对应。",
+      "hypotheses": "两个加数各自为正自然数并各自满足强幂条件，其和固定为 n。相同加数允许出现，互素性没有进入这项提问。外层指数与误差容限均独立遍历正实数，阈值可以取决于二者。",
+      "reviewer": "site-review-3JF6iAmwJng812YHzkRgXH--mEHivggkybFCiSYexXc",
+      "scope": "本站目标覆盖原问对完整表示数的逐点次多项式界。原文同段的三项和阈值与最大例外、相邻段落的可表整数密度与强幂数间距是独立问题。外部的部分幂界与互素模型只在各自范围内使用。",
+      "source_statement": "Paul Erdős 1976 年印本第 34 页正文第三段末问，亦即 PDF 第 10 页，在 G_p(2) 及三项和的最大例外之后另问 n = u_i^(2) + u_j^(2) 的解数是否为 o(n^ε)。印本第 31 页定义递增的 r 次强幂数列 u_i^(r)。https://users.renyi.hu/~p_erdos/1976-39.pdf#page=10"
+    },
+    "dependencies": "冻结文件只导入 Mathlib。目标用自然数素性、整除、积类型的子类型、Nat.card、数值强制转换和实幂表达闭命题。Formal Conjectures 的声明提供数学对照。Lean4Human 的准入及证明状态由对应提交的题仓正式回执给出。",
+    "domains": "m、p、a、b、n、N 在 Lean 中均是自然数。a、b 通过 powerful 取正值，ε 与 δ 是正实数。将自然数计数与基底显式转为实数后作比较和实数幂运算。",
+    "nonvacuity": "每个表示对都位于有限方框 [0,n] × [0,n]，所以 Nat.card 得到实际有限计数。对任意正整数 k，平方 k² 为强幂数，因此对任意大 n = 2k² 至少有一个允许的对。",
+    "preparer": "site-publication-fb573f27f0a6a8d4ab182c14f81d935b5750f60f",
+    "reviewer": "site-review-3JF6iAmwJng812YHzkRgXH--mEHivggkybFCiSYexXc",
+    "source_sha256": "e0818ac4ebc715d936df46d639e2263726c1bf040456e6ab6ad9099956993733",
+    "target_digest": "e45d532564459b3fb865797fb954bed8462868fff39bb54c28a165cfd1494f49"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 34, third body paragraph, final question, on the number of representations as a sum of two powerful numbers.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question in the cited paper. The Formal Conjectures authors supplied the fixed Lean formulation of its subpolynomial upper bound.",
+    "revision": "fb573f27f0a6a8d4ab182c14f81d935b5750f60f",
+    "sha256": "e0818ac4ebc715d936df46d639e2263726c1bf040456e6ab6ad9099956993733"
+  },
+  "source_digest": "e0818ac4ebc715d936df46d639e2263726c1bf040456e6ab6ad9099956993733",
+  "sources": {
+    "README.md": {
+      "sha256": "e0818ac4ebc715d936df46d639e2263726c1bf040456e6ab6ad9099956993733"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet powerful : ℕ → Prop :=\n  fun m => 0 < m ∧ ∀ p : ℕ, Nat.Prime p → p ∣ m → p ^ 2 ∣ m\nlet representations : ℕ → ℕ := fun n =>\n  Nat.card {ab : ℕ × ℕ // ab.1 + ab.2 = n ∧ powerful ab.1 ∧ powerful ab.2}\n∀ ε : ℝ, 0 < ε → ∀ δ : ℝ, 0 < δ →\n  ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    (representations n : ℝ) ≤ δ * (n : ℝ) ^ ε\n)\n",
+    "state": "preparing",
+    "target_digest": "e45d532564459b3fb865797fb954bed8462868fff39bb54c28a165cfd1494f49"
+  },
+  "target_id": "proposition"
+}
